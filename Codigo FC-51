@@ -1,0 +1,80 @@
+const int SUELO_IZQ = 3;
+const int SUELO_DER = 4;
+const int LINEA_NEGRA = HIGH;
+
+const int IN1 = 5;
+const int IN2 = 6;
+const int IN3 = 9;
+const int IN4 = 10;
+
+const int VEL_AVANCE = 200;
+const int VEL_ESCAPE = 200;
+const int TIEMPO_RETROCESO = 300;
+const int TIEMPO_GIRO = 350;
+
+void setup() {
+  pinMode(SUELO_IZQ, INPUT);
+  pinMode(SUELO_DER, INPUT);
+
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
+
+  detener();
+  delay(5000);
+}
+
+void loop() {
+  bool izq = (digitalRead(SUELO_IZQ) == LINEA_NEGRA);
+  bool der = (digitalRead(SUELO_DER) == LINEA_NEGRA);
+
+  if (izq || der) {
+    retroceder(VEL_ESCAPE);
+    delay(TIEMPO_RETROCESO);
+
+    if (izq && !der) {
+      girarDerecha(VEL_ESCAPE);
+    } else {
+      girarIzquierda(VEL_ESCAPE);
+    }
+    delay(TIEMPO_GIRO);
+  } else {
+    avanzar(VEL_AVANCE);
+  }
+}
+
+void avanzar(int vel) {
+  analogWrite(IN1, vel);
+  analogWrite(IN2, 0);
+  analogWrite(IN3, vel);
+  analogWrite(IN4, 0);
+}
+
+void retroceder(int vel) {
+  analogWrite(IN1, 0);
+  analogWrite(IN2, vel);
+  analogWrite(IN3, 0);
+  analogWrite(IN4, vel);
+}
+
+void girarDerecha(int vel) {
+  analogWrite(IN1, vel);
+  analogWrite(IN2, 0);
+  analogWrite(IN3, 0);
+  analogWrite(IN4, vel);
+}
+
+void girarIzquierda(int vel) {
+  analogWrite(IN1, 0);
+  analogWrite(IN2, vel);
+  analogWrite(IN3, vel);
+  analogWrite(IN4, 0);
+}
+
+void detener() {
+  analogWrite(IN1, 0);
+  analogWrite(IN2, 0);
+  analogWrite(IN3, 0);
+  analogWrite(IN4, 0);
+}
